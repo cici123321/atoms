@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, RotateCcw } from 'lucide-react';
+import { balanceIssue } from '@/lib/balanceIssue';
 import { AGENT_META, type ProjectMessage } from '@/lib/types';
 
 interface AgentActivityCardProps {
@@ -25,6 +26,7 @@ export function AgentActivityCard({
 }: AgentActivityCardProps) {
   const meta = AGENT_META[message.role];
   const isBusy = message.status === 'thinking' || message.status === 'generating';
+  const issue = balanceIssue(message.error);
   const isFailed = message.status === 'failed';
 
   const [open, setOpen] = useState(defaultOpen);
@@ -80,10 +82,22 @@ export function AgentActivityCard({
       {expanded ? (
         <div className="border-t px-3.5 py-3" style={{ borderColor: isFailed ? 'var(--fail)' : 'var(--line)' }}>
           {isFailed ? (
-            <div className="space-y-2.5">
-              <p className="text-[12.5px] leading-5" style={{ color: 'var(--ink)' }}>
-                {message.error || '生成失败，请重试。'}
-              </p>
+            <div role="alert" className="space-y-3 text-[13px] leading-5 text-[var(--ink-soft)]">
+              {issue ? (
+                <>
+                  <h3 className="font-semibold text-[var(--fail)]">AI 余额不足，本次生成未完成</h3>
+                  <p>生成代码使用 Cloud &amp; AI Wallet 中的 AI 余额。套餐积分与它分开计算，不能用于本次生成。</p>
+                  <p>请项目所有者核对 AI 余额，补充后回到这里重试。免费版需先升级至 Pro 或 Max 才能充值。</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a className="rounded-full bg-[var(--teal)] px-4 py-2 font-medium text-white hover:bg-[var(--teal-hover)]" href="https://atoms.dev/dashboard?settings=cloudAiBalance" target="_blank" rel="noopener noreferrer">查看余额与充值 ↗</a>
+                    <a className="text-[var(--teal)] underline underline-offset-4" href="https://help.atoms.dev/en/articles/12129567-ai-and-cloud-wallet" target="_blank" rel="noopener noreferrer">查看计费说明</a>
+                  </div>
+                  <div className="rounded-lg bg-[var(--surface-sunken)] p-2.5 text-xs leading-5">
+                    若余额充足仍报错，请{issue.requestId && '提供下方请求 ID 并'}联系<a className="text-[var(--teal)] underline" href="https://help.atoms.dev/en/articles/12129593-community-support" target="_blank" rel="noopener noreferrer">官方支持</a>。
+                    {issue.requestId && <div className="mt-1 select-all break-all font-mono-ui">请求 ID：{issue.requestId}</div>}
+                  </div>
+                </>
+              ) : <p>{message.error || '生成失败，请重试。'}</p>}
               {onRetry ? (
                 <button
                   type="button"
@@ -93,7 +107,7 @@ export function AgentActivityCard({
                   style={{ backgroundColor: 'var(--teal)' }}
                 >
                   <RotateCcw className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  重试
+                  {issue ? '充值后重试' : '重试'}
                 </button>
               ) : null}
             </div>

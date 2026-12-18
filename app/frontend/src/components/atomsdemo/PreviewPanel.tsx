@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Code2, Copy, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
-import { highlightHtml } from '@/lib/highlight';
+import { Download, FileCode2 } from 'lucide-react';
+import { highlightSource } from '@/lib/highlight';
+import { readProject, downloadSources } from '@/lib/sourceFiles';
 
 interface PreviewPanelProps {
   code: string | null;
@@ -151,7 +153,7 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
       observer.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, []);
+  }, [code]);
 
   // Persist the last chosen preset, orientation, and responsive width.
   useEffect(() => {
@@ -211,13 +213,16 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
     };
   }, [isResponsive, prefs.landscape, prefs.responsiveWidth, preset.height, preset.width, viewport.height, viewport.width]);
 
+  const { files, html } = useMemo(() => readProject(code), [code]);
+  const [path, setPath] = useState('index.html');
+  const current = files.find(file => file.path === path) ?? files[0];
   const handleCopy = async () => {
-    if (!code) return;
+    if (!current) return;
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(current.content);
     } catch {
       const area = document.createElement('textarea');
-      area.value = code;
+      area.value = current.content;
       document.body.appendChild(area);
       area.select();
       document.execCommand('copy');
@@ -269,7 +274,7 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
     setPrefs((prev) => ({ ...prev, responsiveWidth: Math.round(prev.responsiveWidth + delta) }));
   }, []);
 
-  const highlighted = useMemo(() => (code && tab === 'code' ? highlightHtml(code) : ''), [code, tab]);
+  const highlighted = useMemo(() => current && tab === 'code' ? highlightSource(current.path, current.content) : '', [current, tab]);
 
   return (
     <section className="flex min-h-0 flex-1 flex-col" aria-label="预览面板">
@@ -297,6 +302,13 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
           })}
         </div>
 
+        {tab === 'code' && (
+          <button type="button" disabled={!files.length} onClick={() => downloadSources(files)}
+            title="请允许多个文件下载，并将文件保存到同一目录"
+            className="ml-auto inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[var(--teal)] px-3 py-1.5 text-xs text-white disabled:opacity-50">
+            <Download size={14} />下载源码
+          </button>
+        )}
         {tab === 'code' ? (
           <button
             type="button"
@@ -456,7 +468,7 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
                   >
                     <iframe
                       title="应用预览"
-                      srcDoc={code}
+                      srcDoc={html}
                       sandbox="allow-scripts allow-forms allow-modals"
                       className="block h-full w-full border-0 bg-white"
                     />
@@ -516,9 +528,23 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
         </div>
 
         {tab === 'code' ? (
-          <div className="absolute inset-0 flex min-h-0 flex-col" style={{ backgroundColor: 'var(--surface-sunken)' }}>
+          <div className="absolute inset-0 flex min-h-0" style={{ backgroundColor: 'var(--surface-sunken)' }}>
+            {files.length > 1 && (
+              <nav aria-label="工程文件" className="w-[35%] max-w-[164px] shrink-0 overflow-auto border-r bg-white p-2">
+                <h3 className="px-2 py-3 text-xs font-medium text-[var(--ink-soft)]">项目文件</h3>
+                {files.map(file => (
+                  <button key={file.path} type="button" title={file.path}
+                    aria-pressed={current === file}
+                    onClick={() => { setPath(file.path); setCopied(false); }}
+                    className={`font-mono-ui flex w-full items-center gap-1.5 rounded-lg px-2 py-2.5 text-left text-xs ${current === file ? 'bg-[var(--teal-soft)] text-[var(--teal-ink)]' : 'hover:bg-[var(--surface-sunken)]'}`}>
+                    <FileCode2 size={14} className="hidden shrink-0 sm:block" />
+                    <span className="truncate">{file.path}</span>
+                  </button>
+                ))}
+              </nav>
+            )}
             {code ? (
-              <div className="scroll-thin min-h-0 flex-1 overflow-auto">
+              <div key={current?.path} className="scroll-thin min-h-0 min-w-0 flex-1 overflow-auto">
                 <pre className="font-mono-ui min-w-full p-4 text-[12.5px] leading-[1.7]" aria-readonly>
                   <code
                     className="block whitespace-pre [&_.tok-comment]:text-[#8b9189] [&_.tok-string]:text-[#8a5a2b] [&_.tok-tag]:text-[#0e5c55] [&_.tok-attr]:text-[#5a6b8c] [&_.tok-keyword]:text-[#8c3b6b] [&_.tok-punct]:text-[#8b9189] [&_.tok-doctype]:text-[#8b9189]"

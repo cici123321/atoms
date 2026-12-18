@@ -155,6 +155,7 @@ class AIHubService:
                 }
 
             return GenTxtResponse(
+                finish_reason=response.choices[0].finish_reason,
                 content=content,
                 model=request.model,
                 usage=usage,
@@ -192,6 +193,8 @@ class AIHubService:
             async for chunk in stream:
                 if chunk.choices and chunk.choices[0].delta.content:
                     yield chunk.choices[0].delta.content
+                if chunk.choices and chunk.choices[0].finish_reason == 'length':
+                    self.stream_finish_reason = 'length'
 
         except Exception as e:
             logger.error(f"gentxt_stream error: {e}")

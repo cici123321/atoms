@@ -1,96 +1,71 @@
-"""Alex's engineering step: turn a prompt plus a plan into one runnable HTML file."""
-
-import logging
+"""Alex 的多文件工程生成与增量修订。"""
+import json
 import re
 
 from schemas.aihub import ChatMessage, GenTxtRequest
 from services.aihub import AIHubService
 
-logger = logging.getLogger(__name__)
-
-CODE_MODEL = "claude-opus-5"
+CODE_MODEL = 'claude-opus-5'
 CODE_MAX_TOKENS = 16000
-
-CODE_SYSTEM_PROMPT = """你是 Alex，AtomsDemo 平台的工程师。
-你会收到用户的一句话想法和 Iris 的构建计划，需要交付一个可以直接运行的单文件网页应用。
-
-硬性约束：
-1. 只输出一个完整的 HTML 文档，从 <!DOCTYPE html> 开始，以 </html> 结束；不要输出解释，不要使用 Markdown 代码围栏。
-2. CSS 写在 <style> 中，JavaScript 写在 <script> 中，全部内联。
-3. 禁止引用任何外部资源：不允许 CDN、外链字体、外链图片、外链脚本或任何 http(s) 资源。
-4. 禁止使用 localStorage、sessionStorage、cookie、IndexedDB；应用状态只保存在 JavaScript 变量中。
-5. 界面使用浅色主题与中文文案，桌面和手机宽度下都必须可用。
-6. 交互必须真实生效：按钮、输入、计时、增删改等行为都要真正工作，不能出现占位或死按钮。
-
-视觉要求：克制的浅色背景、清晰的层级、圆角卡片、按钮文字与背景保持高对比度，标题使用无衬线字体栈。"""
-
-REFINE_SYSTEM_PROMPT = """你是 Alex，AtomsDemo 平台的工程师。
-用户已经有了一个可运行的单文件网页应用，现在提出新的修改要求。你需要输出修改后的完整应用。
-
-硬性约束：
-1. 只输出一个完整的 HTML 文档，从 <!DOCTYPE html> 开始，以 </html> 结束；不要输出解释，不要使用 Markdown 代码围栏。
-2. 以「当前版本」为基础修改：保留已有功能与视觉风格，只调整本次要求涉及的部分。
-3. CSS 写在 <style> 中，JavaScript 写在 <script> 中，全部内联；禁止任何 CDN、外链字体、外链图片、外链脚本。
-4. 禁止使用 localStorage、sessionStorage、cookie、IndexedDB；应用状态只保存在 JavaScript 变量中。
-5. 界面使用浅色主题与中文文案，桌面和手机宽度下都必须可用，交互必须真实生效。"""
+CODE_SYSTEM_PROMPT = '''你是 Alex，依据 Iris 的计划生成可直接本地打开的网页工程。
+只输出合法 JSON，正确转义换行和引号，不要围栏或解释。默认只生成这三个文件：
+{"files":[{"path":"index.html","content":"..."},{"path":"styles.css","content":"..."},{"path":"app.js","content":"..."}]}
+最多4个文件，每个文件建议不超过200行。index.html 必须是完整 HTML，head 中放 <link rel="stylesheet" href="styles.css">，body 末尾放 <script src="app.js"></script>。全部样式和逻辑分别写到样式表和普通脚本中。禁止 CDN、外部依赖、模块、网络请求和 localStorage，只用 JS 变量保存状态。浅色中文响应式布局，交互真实可用。
+修订时保留原功能和风格，当前版本可能是旧单页 HTML 或文件清单，始终返回修改后的完整 JSON 工程。'''
+PATCH_PROMPT = '''你是 Alex，只修改用户指定的部分。只输出合法 JSON，不要解释、围栏或完整文件：
+{"edits":[{"path":"styles.css","search":"原文片段","replace":"替换片段"}]}
+依据 Iris 的计划，仅编辑当前工程已存在的文件。逐条应用，每条 search 必须精确复制该文件中唯一存在的非空原文片段，保留空格、缩进和换行，必要时加入上下文。replace 是替换后的局部文本，删除时为空字符串。正确转义 JSON，尽量让补丁不超过40行。禁止新增 CDN、网络请求、外部依赖和 localStorage。'''
 
 
 class GenerationError(RuntimeError):
-    """Raised when the model output cannot produce a runnable page."""
+    """输出无法用于预览。"""
+
+
+def validate_manifest(raw: str) -> str:
+    start = re.search(r'\{\s*"files"\s*:', raw)
+    try:
+        data, _ = json.JSONDecoder(strict=False).raw_decode(raw, start.start() if start else 0)
+    except json.JSONDecodeError as exc:
+        raise GenerationError('生成的工程内容被截断或格式不正确，请简化需求后重试。') from exc
+    files = data.get('files') if isinstance(data, dict) else None
+    if not isinstance(files, list) or not 3 <= len(files) <= 4:
+        raise GenerationError('文件清单应包含 3 至 4 个文件，请重试。')
+    paths = set()
+    for file in files:
+        if not isinstance(file, dict):
+            raise GenerationError('文件格式不正确，请重试。')
+        path, content = file.get('path'), file.get('content')
+        if not isinstance(path, str) or not path or path in paths or not isinstance(content, str) or not content.strip():
+            raise GenerationError('文件名重复或内容为空，请重试。')
+        paths.add(path)
+    if not {'index.html', 'styles.css', 'app.js'} <= paths:
+        raise GenerationError('缺少必要的工程文件，请重试。')
+    return json.dumps({'files': files}, ensure_ascii=False)
 
 
 class GeneratorService:
     def __init__(self) -> None:
         self.ai = AIHubService()
 
-    async def build_code(self, prompt: str, plan: str, current_code: str | None = None) -> str:
-        if current_code and current_code.strip():
-            messages = [
-                ChatMessage(role="system", content=REFINE_SYSTEM_PROMPT),
-                ChatMessage(
-                    role="user",
-                    content=(
-                        f"新要求：{prompt}\n\n修订计划：\n{plan}\n\n"
-                        f"当前版本：\n{current_code.strip()}"
-                    ),
-                ),
-            ]
-            temperature = 0.3
-        else:
-            messages = [
-                ChatMessage(role="system", content=CODE_SYSTEM_PROMPT),
-                ChatMessage(
-                    role="user",
-                    content=f"用户想法：{prompt}\n\nIris 的构建计划：\n{plan}",
-                ),
-            ]
-            temperature = 0.4
-
+    async def build_code(self, prompt: str, plan: str, current_code: str | None = None, *, patch: bool = False) -> str:
+        if patch and not current_code:
+            raise GenerationError('缺少补丁对应的原始工程。')
+        context = f'用户要求：{prompt}\nIris 的计划：{plan}'
+        if current_code:
+            context += f'\n当前版本：\n{current_code}'
         request = GenTxtRequest(
-            messages=messages,
-            model=CODE_MODEL,
-            max_tokens=CODE_MAX_TOKENS,
-            temperature=temperature,
+            messages=[ChatMessage(role='system', content=PATCH_PROMPT if patch else CODE_SYSTEM_PROMPT),
+                      ChatMessage(role='user', content=context)],
+            model=CODE_MODEL, max_tokens=CODE_MAX_TOKENS,
+            temperature=0.3 if current_code else 0.4,
         )
         response = await self.ai.gentxt(request)
-        return self.extract_html(response.content or "")
-
-    @staticmethod
-    def extract_html(raw: str) -> str:
-        """Pull a single self-contained HTML document out of the model output."""
-        text = raw.strip()
-        fenced = re.search(r"```(?:html)?\s*(.*?)```", text, re.DOTALL | re.IGNORECASE)
-        if fenced:
-            text = fenced.group(1).strip()
-
-        start = re.search(r"<!DOCTYPE html|<html[\s>]", text, re.IGNORECASE)
-        if start:
-            text = text[start.start():]
-        end = text.lower().rfind("</html>")
-        if end == -1:
-            raise GenerationError("生成的页面不完整（缺少 </html> 结尾），请重试。")
-        text = text[: end + len("</html>")]
-
-        if "<body" not in text.lower():
-            raise GenerationError("生成的页面缺少 body 内容，请重试。")
-        return text
+        # 新建时此接口已经是流式生成的唯一补试。
+        if current_code and response.finish_reason == 'length':
+            request.messages.append(ChatMessage(role='user', content='上次输出被截断，请精简并重新输出完整的请求格式，不要续写。'))
+            response = await self.ai.gentxt(request)
+        if response.finish_reason == 'length':
+            raise GenerationError('输出重试后仍被截断，请拆分需求后重试。')
+        raw = (response.content or '').strip()
+        # 由前端对照同一份原始文件校验整个补丁，格式无效也走统一回退。
+        return (raw or '{}') if patch else validate_manifest(raw)

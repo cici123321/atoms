@@ -133,6 +133,8 @@ async def generate_text(
                 try:
                     async for content in service.gentxt_stream(request):
                         yield json.dumps({"content": content})
+                    if getattr(service, 'stream_finish_reason', None) == 'length':
+                        yield json.dumps({'content': '', 'finish_reason': 'length'})
                 except Exception as e:
                     logger.error(f"Stream error: {e}")
                     yield json.dumps({"content": f"[ERROR] {extract_error_message(e)}"})
