@@ -1,0 +1,46 @@
+{
+  "title": "project_messages",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "project_id": {
+      "type": "integer"
+    },
+    "role": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "format": "text"
+    },
+    "status": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string",
+      "format": "text"
+    },
+    "visitor_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "project_id",
+    "role",
+    "status",
+    "visitor_id"
+  ],
+  "create_only": false
+}

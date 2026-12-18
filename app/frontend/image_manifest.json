@@ -1,0 +1,139 @@
+{
+  "status": "success",
+  "results": [
+    {
+      "status": "success",
+      "filename": "homepage-reference.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pwywaqcanpa/homepage-reference.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pwywaqcanpa/homepage-reference.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pwywaqcanpa/homepage-reference.png",
+      "requested_size": "1536x1024",
+      "size": "1536x1024",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-pomodoro.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cjqcanmq/feed-pomodoro.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cjqcanmq/feed-pomodoro.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cjqcanmq/feed-pomodoro.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-todo.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cwqcanpa/feed-todo.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cwqcanpa/feed-todo.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4cwqcanpa/feed-todo.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-weather.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ddicanoq/feed-weather.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ddicanoq/feed-weather.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ddicanoq/feed-weather.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-ledger.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4dqicanoa/feed-ledger.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4dqicanoa/feed-ledger.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4dqicanoa/feed-ledger.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-habit.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4d5icannq/feed-habit.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4d5icannq/feed-habit.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4d5icannq/feed-habit.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "feed-countdown.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ekicanna/feed-countdown.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ekicanna/feed-countdown.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4ekicanna/feed-countdown.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-portfolio.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4exacanmq/template-portfolio.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4exacanmq/template-portfolio.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4exacanmq/template-portfolio.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-resume.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fdycanpa/template-resume.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fdycanpa/template-resume.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fdycanpa/template-resume.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-event.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fqycanoq/template-event.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fqycanoq/template-event.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4fqycanoq/template-event.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-pricing.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4f5ycanoa/template-pricing.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4f5ycanoa/template-pricing.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4f5ycanoa/template-pricing.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-survey.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gkqcannq/template-survey.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gkqcannq/template-survey.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gkqcannq/template-survey.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "template-login.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gxqaanna/template-login.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gxqaanna/template-login.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1694538/2026-12-17/4pw4gxqaanna/template-login.png",
+      "requested_size": "1024x768",
+      "size": "1024x768",
+      "size_adjustments": []
+    }
+  ],
+  "success_count": 13,
+  "failed_count": 0,
+  "running_count": 0,
+  "message": "Generated 13/13 images total"
+}

@@ -1,0 +1,264 @@
+2026-12-17 06:27:08,881 - main - INFO - === Logging system initialized ===
+2026-12-17 06:27:08,881 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 06:27:08,881 - main - INFO - Log level: DEBUG
+2026-12-17 06:27:08,881 - main - INFO - Log date: 20261217
+2026-12-17 06:27:08,995 - main - INFO - Included router: routers.aihub.router
+2026-12-17 06:27:09,978 - main - INFO - Included router: routers.auth.router
+2026-12-17 06:27:10,103 - main - INFO - Included router: routers.generator.router
+2026-12-17 06:27:10,108 - main - INFO - Included router: routers.health.router
+2026-12-17 06:27:10,283 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 06:27:10,516 - main - INFO - Included router: routers.projects.router
+2026-12-17 06:27:10,581 - main - INFO - Included router: routers.settings.router
+2026-12-17 06:27:10,692 - main - INFO - Included router: routers.storage.router
+2026-12-17 06:27:10,793 - main - INFO - Included router: routers.user.router
+2026-12-17 06:27:10,796 - main - INFO - === Application startup initiated ===
+2026-12-17 06:27:10,797 - main - INFO - === Application startup completed successfully ===
+2026-12-17 06:27:15,303 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 06:27:15,304 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 06:27:15,593 - core.database - INFO - Database connection initialized successfully
+2026-12-17 06:27:15,621 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 06:27:17,206 - routers.auth - INFO - [token/exchange] Received platform token exchange request
+2026-12-17 06:27:17,206 - core.config - DEBUG - Read dynamic attribute oidc_issuer_url from environment variable OIDC_ISSUER_URL
+2026-12-17 06:27:17,206 - routers.auth - DEBUG - [token/exchange] Verifying token with issuer: https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify
+2026-12-17 06:27:17,427 - httpcore.connection - DEBUG - connect_tcp.started host='auth.atoms.dev' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-17 06:27:17,440 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff432b5f5e0>
+2026-12-17 06:27:17,440 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7ff42bf17740> server_hostname='auth.atoms.dev' timeout=5.0
+2026-12-17 06:27:17,450 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff42be1b520>
+2026-12-17 06:27:17,451 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-17 06:27:17,451 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-17 06:27:17,451 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-17 06:27:17,451 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-17 06:27:17,451 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-17 06:27:17,486 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Thu, 17 Dec 2026 14:27:17 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a6b69b921953ad60-LAX'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'req-arrive-time', b'1797517637474'), (b'req-cost-time', b'6'), (b'resp-start-time', b'1797517637481'), (b'x-envoy-upstream-service-time', b'5'), (b'x-mgx-request-id', b'07a0b80c-97ca-42d9-a44c-684a12b1219b'), (b'x-request-id', b'07a0b80c-97ca-42d9-a44c-684a12b1219b'), (b'x-response-time', b'0.001s'), (b'Content-Encoding', b'gzip')])
+2026-12-17 06:27:17,487 - httpx - INFO - HTTP Request: POST https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify "HTTP/1.1 200 OK"
+2026-12-17 06:27:17,487 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-17 06:27:17,488 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-17 06:27:17,488 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-17 06:27:17,488 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-17 06:27:17,488 - httpcore.connection - DEBUG - close.started
+2026-12-17 06:27:17,489 - httpcore.connection - DEBUG - close.complete
+2026-12-17 06:27:17,489 - routers.auth - DEBUG - [token/exchange] Issuer response status: 200
+2026-12-17 06:27:17,489 - routers.auth - DEBUG - [token/exchange] Issuer response body: {'success': True, 'data': {'email': '528204164@qq.com', 'exp': 1800101207, 'iat': 1797509207, 'pv': 0, 'user_id': 1695532}, 'message': 'Platform token verified', 'code': 0, 'timestamp': '2026-12-17T22:27:17.479907'}
+2026-12-17 06:27:17,489 - routers.auth - INFO - [token/exchange] Token verified, platform_user_id=1695532, email=528204164@qq.com
+2026-12-17 06:27:17,489 - core.config - DEBUG - Read dynamic attribute admin_user_id from environment variable ADMIN_USER_ID
+2026-12-17 06:27:17,489 - routers.auth - INFO - [token/exchange] User verified: platform_user_id=1695532, role=admin
+2026-12-17 06:27:17,489 - services.auth - DEBUG - [DB_OP] Starting get_or_create_user - platform_sub: 1695532
+2026-12-17 06:27:17,786 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 06:27:18,050 - routers.auth - INFO - [token/exchange] Received platform token exchange request
+2026-12-17 06:27:18,050 - routers.auth - DEBUG - [token/exchange] Verifying token with issuer: https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify
+2026-12-17 06:27:18,078 - httpcore.connection - DEBUG - connect_tcp.started host='auth.atoms.dev' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-17 06:27:18,096 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff432e1e620>
+2026-12-17 06:27:18,097 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7ff42ba623c0> server_hostname='auth.atoms.dev' timeout=5.0
+2026-12-17 06:27:18,105 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff432e1e5f0>
+2026-12-17 06:27:18,106 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-17 06:27:18,106 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-17 06:27:18,106 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-17 06:27:18,107 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-17 06:27:18,107 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-17 06:27:18,135 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Thu, 17 Dec 2026 14:27:18 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a6b69b962f072ab0-LAX'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'req-arrive-time', b'1797517638123'), (b'req-cost-time', b'6'), (b'resp-start-time', b'1797517638130'), (b'x-envoy-upstream-service-time', b'5'), (b'x-mgx-request-id', b'2f07dd93-b48e-4cde-bf43-ae89a9560a07'), (b'x-request-id', b'2f07dd93-b48e-4cde-bf43-ae89a9560a07'), (b'x-response-time', b'0.001s'), (b'Content-Encoding', b'gzip')])
+2026-12-17 06:27:18,135 - httpx - INFO - HTTP Request: POST https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify "HTTP/1.1 200 OK"
+2026-12-17 06:27:18,135 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-17 06:27:18,136 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-17 06:27:18,136 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-17 06:27:18,136 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-17 06:27:18,136 - httpcore.connection - DEBUG - close.started
+2026-12-17 06:27:18,137 - httpcore.connection - DEBUG - close.complete
+2026-12-17 06:27:18,137 - routers.auth - DEBUG - [token/exchange] Issuer response status: 200
+2026-12-17 06:27:18,137 - routers.auth - DEBUG - [token/exchange] Issuer response body: {'success': True, 'data': {'email': '528204164@qq.com', 'exp': 1800101207, 'iat': 1797509207, 'pv': 0, 'user_id': 1695532}, 'message': 'Platform token verified', 'code': 0, 'timestamp': '2026-12-17T22:27:18.129233'}
+2026-12-17 06:27:18,137 - routers.auth - INFO - [token/exchange] Token verified, platform_user_id=1695532, email=528204164@qq.com
+2026-12-17 06:27:18,138 - routers.auth - INFO - [token/exchange] User verified: platform_user_id=1695532, role=admin
+2026-12-17 06:27:18,138 - services.auth - DEBUG - [DB_OP] Starting get_or_create_user - platform_sub: 1695532
+2026-12-17 06:27:18,140 - services.auth - DEBUG - [DB_OP] User lookup completed in 0.6507s - found: False
+2026-12-17 06:27:18,261 - services.auth - DEBUG - [DB_OP] Starting user commit/refresh
+2026-12-17 06:27:18,543 - services.auth - DEBUG - [DB_OP] User lookup completed in 0.4049s - found: True
+2026-12-17 06:27:18,544 - services.auth - DEBUG - [DB_OP] Starting user commit/refresh
+2026-12-17 06:27:18,668 - services.auth - DEBUG - [DB_OP] User commit/refresh completed in 0.4067s
+2026-12-17 06:27:18,668 - routers.auth - DEBUG - [token/exchange] User object for token issuance: id=1695532, email=528204164@qq.com, role=admin
+2026-12-17 06:27:18,668 - core.config - DEBUG - Read dynamic attribute jwt_expire_minutes from environment variable JWT_EXPIRE_MINUTES
+2026-12-17 06:27:18,669 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 06:27:18,769 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 06:27:18,774 - routers.auth - INFO - [token/exchange] Token issued successfully for user_id=1695532, expires_at=2027-01-16 14:27:18.669086+00:00
+2026-12-17 06:27:19,065 - services.auth - DEBUG - [DB_OP] User commit/refresh completed in 0.5213s
+2026-12-17 06:27:19,066 - routers.auth - DEBUG - [token/exchange] User object for token issuance: id=1695532, email=528204164@qq.com, role=admin
+2026-12-17 06:27:19,066 - routers.auth - INFO - [token/exchange] Token issued successfully for user_id=1695532, expires_at=2027-01-16 14:27:19.066109+00:00
+2026-12-17 06:28:59,513 - core.config - DEBUG - Read dynamic attribute app_ai_base_url from environment variable APP_AI_BASE_URL
+2026-12-17 06:28:59,513 - core.config - DEBUG - Read dynamic attribute app_ai_key from environment variable APP_AI_KEY
+2026-12-17 06:29:00,331 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-dadb1825-666c-4f38-9ab5-c74aa8781c90', 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': '你是 Alex，AtomsDemo 平台的工程师。\n你会收到用户的一句话想法和 Iris 的构建计划，需要交付一个可以直接运行的单文件网页应用。\n\n硬性约束：\n1. 只输出一个完整的 HTML 文档，从 <!DOCTYPE html> 开始，以 </html> 结束；不要输出解释，不要使用 Markdown 代码围栏。\n2. CSS 写在 <style> 中，JavaScript 写在 <script> 中，全部内联。\n3. 禁止引用任何外部资源：不允许 CDN、外链字体、外链图片、外链脚本或任何 http(s) 资源。\n4. 禁止使用 localStorage、sessionStorage、cookie、IndexedDB；应用状态只保存在 JavaScript 变量中。\n5. 界面使用浅色主题与中文文案，桌面和手机宽度下都必须可用。\n6. 交互必须真实生效：按钮、输入、计时、增删改等行为都要真正工作，不能出现占位或死按钮。\n\n视觉要求：克制的浅色背景、清晰的层级、圆角卡片、按钮文字与背景保持高对比度，标题使用无衬线字体栈。'}, {'role': 'user', 'content': '用户想法：做一个番茄钟，25 分钟专注、5 分钟休息，支持开始暂停重置。\n\nIris 的构建计划：\n## 功能列表\n- 25 分钟专注倒计时\n- 5 分钟休息倒计时\n- 开始/暂停/重置\n## 技术要点\n- 使用 JS 变量存状态\n- setInterval 计时\n- 圆环进度显示'}], 'model': 'claude-opus-5', 'max_tokens': 16000, 'stream': False, 'temperature': 0.4}}
+2026-12-17 06:29:00,333 - openai._base_client - DEBUG - Sending HTTP Request: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions
+2026-12-17 06:29:00,334 - httpcore.connection - DEBUG - connect_tcp.started host='llmapi-api.deepwisdom.ai' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-17 06:29:00,370 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff433520130>
+2026-12-17 06:29:00,371 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7ff42a950440> server_hostname='llmapi-api.deepwisdom.ai' timeout=5.0
+2026-12-17 06:29:00,378 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff42ba39cc0>
+2026-12-17 06:29:00,378 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-17 06:29:00,379 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-17 06:29:00,379 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-17 06:29:00,379 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-17 06:29:00,379 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-17 06:29:54,702 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Thu, 17 Dec 2026 14:29:54 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'server', b'cloudflare'), (b'x-oneapi-request-id', b'2026121706290039318957306942398'), (b'x-oneapi-trans-id', b'64157651696616282'), (b'x-request-id', b'2026121706290039318957306942398'), (b'req-cost-time', b'54305'), (b'req-arrive-time', b'1797517740391'), (b'resp-start-time', b'1797517794696'), (b'x-envoy-upstream-service-time', b'54304'), (b'content-encoding', b'gzip'), (b'vary', b'Accept-Encoding'), (b'cf-cache-status', b'DYNAMIC'), (b'CF-RAY', b'a6b69e155a57f79d-LAX')])
+2026-12-17 06:29:54,703 - httpx - INFO - HTTP Request: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 06:29:54,703 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-17 06:29:54,704 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-17 06:29:54,704 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-17 06:29:54,705 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-17 06:29:54,705 - openai._base_client - DEBUG - HTTP Response: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions "200 OK" Headers({'date': 'Thu, 17 Dec 2026 14:29:54 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'server': 'cloudflare', 'x-oneapi-request-id': '2026121706290039318957306942398', 'x-oneapi-trans-id': '64157651696616282', 'x-request-id': '2026121706290039318957306942398', 'req-cost-time': '54305', 'req-arrive-time': '1797517740391', 'resp-start-time': '1797517794696', 'x-envoy-upstream-service-time': '54304', 'content-encoding': 'gzip', 'vary': 'Accept-Encoding', 'cf-cache-status': 'DYNAMIC', 'cf-ray': 'a6b69e155a57f79d-LAX'})
+2026-12-17 06:29:54,706 - openai._base_client - DEBUG - request_id: 2026121706290039318957306942398
+2026-12-17 06:29:59,166 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-26893539-f133-4586-acd2-1c8cdbfae254', 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': '你是 Alex，AtomsDemo 平台的工程师。\n你会收到用户的一句话想法和 Iris 的构建计划，需要交付一个可以直接运行的单文件网页应用。\n\n硬性约束：\n1. 只输出一个完整的 HTML 文档，从 <!DOCTYPE html> 开始，以 </html> 结束；不要输出解释，不要使用 Markdown 代码围栏。\n2. CSS 写在 <style> 中，JavaScript 写在 <script> 中，全部内联。\n3. 禁止引用任何外部资源：不允许 CDN、外链字体、外链图片、外链脚本或任何 http(s) 资源。\n4. 禁止使用 localStorage、sessionStorage、cookie、IndexedDB；应用状态只保存在 JavaScript 变量中。\n5. 界面使用浅色主题与中文文案，桌面和手机宽度下都必须可用。\n6. 交互必须真实生效：按钮、输入、计时、增删改等行为都要真正工作，不能出现占位或死按钮。\n\n视觉要求：克制的浅色背景、清晰的层级、圆角卡片、按钮文字与背景保持高对比度，标题使用无衬线字体栈。'}, {'role': 'user', 'content': '用户想法：做一个待办清单，支持添加、勾选完成和删除任务。\n\nIris 的构建计划：\n## 功能列表\n- 添加任务\n- 勾选完成\n- 删除任务\n## 技术要点\n- 数组存状态\n- 重新渲染列表'}], 'model': 'claude-opus-5', 'max_tokens': 16000, 'stream': False, 'temperature': 0.4}}
+2026-12-17 06:29:59,168 - openai._base_client - DEBUG - Sending HTTP Request: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions
+2026-12-17 06:29:59,168 - httpcore.connection - DEBUG - connect_tcp.started host='llmapi-api.deepwisdom.ai' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-17 06:29:59,194 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff429f0bca0>
+2026-12-17 06:29:59,194 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7ff42a50c5c0> server_hostname='llmapi-api.deepwisdom.ai' timeout=5.0
+2026-12-17 06:29:59,203 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7ff42be18c70>
+2026-12-17 06:29:59,204 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-17 06:29:59,204 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-17 06:29:59,204 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-17 06:29:59,205 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-17 06:29:59,205 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-17 06:30:47,824 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Thu, 17 Dec 2026 14:30:47 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'server', b'cloudflare'), (b'x-oneapi-request-id', b'2026121706295921998461160149918'), (b'x-oneapi-trans-id', b'64157750396978009'), (b'x-request-id', b'2026121706295921998461160149918'), (b'req-cost-time', b'48601'), (b'req-arrive-time', b'1797517799217'), (b'resp-start-time', b'1797517847819'), (b'x-envoy-upstream-service-time', b'48600'), (b'content-encoding', b'gzip'), (b'vary', b'Accept-Encoding'), (b'cf-cache-status', b'DYNAMIC'), (b'CF-RAY', b'a6b69f850f176e23-LAX')])
+2026-12-17 06:30:47,825 - httpx - INFO - HTTP Request: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 06:30:47,825 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-17 06:30:47,826 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-17 06:30:47,826 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-17 06:30:47,827 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-17 06:30:47,827 - openai._base_client - DEBUG - HTTP Response: POST https://llmapi-api.deepwisdom.ai/v1/chat/completions "200 OK" Headers({'date': 'Thu, 17 Dec 2026 14:30:47 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'server': 'cloudflare', 'x-oneapi-request-id': '2026121706295921998461160149918', 'x-oneapi-trans-id': '64157750396978009', 'x-request-id': '2026121706295921998461160149918', 'req-cost-time': '48601', 'req-arrive-time': '1797517799217', 'resp-start-time': '1797517847819', 'x-envoy-upstream-service-time': '48600', 'content-encoding': 'gzip', 'vary': 'Accept-Encoding', 'cf-cache-status': 'DYNAMIC', 'cf-ray': 'a6b69f850f176e23-LAX'})
+2026-12-17 06:30:47,827 - openai._base_client - DEBUG - request_id: 2026121706295921998461160149918
+2026-12-17 06:30:52,539 - httpcore.connection - DEBUG - close.started
+2026-12-17 06:30:52,540 - httpcore.connection - DEBUG - close.complete
+2026-12-17 06:32:18,031 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 06:33:22,913 - main - INFO - === Logging system initialized ===
+2026-12-17 06:33:22,913 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 06:33:22,913 - main - INFO - Log level: DEBUG
+2026-12-17 06:33:22,913 - main - INFO - Log date: 20261217
+2026-12-17 06:33:23,061 - main - INFO - Included router: routers.aihub.router
+2026-12-17 06:33:24,024 - main - INFO - Included router: routers.auth.router
+2026-12-17 06:33:24,075 - main - INFO - Included router: routers.generator.router
+2026-12-17 06:33:24,080 - main - INFO - Included router: routers.health.router
+2026-12-17 06:33:24,103 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 06:33:24,125 - main - INFO - Included router: routers.projects.router
+2026-12-17 06:33:24,135 - main - INFO - Included router: routers.settings.router
+2026-12-17 06:33:24,156 - main - INFO - Included router: routers.storage.router
+2026-12-17 06:33:24,188 - main - INFO - Included router: routers.user.router
+2026-12-17 06:33:24,193 - main - INFO - === Application startup initiated ===
+2026-12-17 06:33:24,193 - main - INFO - === Application startup completed successfully ===
+2026-12-17 06:33:43,331 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 06:33:43,332 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 06:33:43,444 - core.database - INFO - Database connection initialized successfully
+2026-12-17 06:33:43,452 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 06:33:43,531 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 17:36:46,487 - main - INFO - === Logging system initialized ===
+2026-12-17 17:36:46,487 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 17:36:46,487 - main - INFO - Log level: DEBUG
+2026-12-17 17:36:46,487 - main - INFO - Log date: 20261217
+2026-12-17 17:36:46,603 - main - INFO - Included router: routers.aihub.router
+2026-12-17 17:36:47,597 - main - INFO - Included router: routers.auth.router
+2026-12-17 17:36:47,615 - main - INFO - Included router: routers.generator.router
+2026-12-17 17:36:47,620 - main - INFO - Included router: routers.health.router
+2026-12-17 17:36:47,644 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 17:36:47,700 - main - INFO - Included router: routers.projects.router
+2026-12-17 17:36:47,713 - main - INFO - Included router: routers.settings.router
+2026-12-17 17:36:47,737 - main - INFO - Included router: routers.storage.router
+2026-12-17 17:36:47,761 - main - INFO - Included router: routers.user.router
+2026-12-17 17:36:47,766 - main - INFO - === Application startup initiated ===
+2026-12-17 17:36:47,767 - main - INFO - === Application startup completed successfully ===
+2026-12-17 17:36:54,481 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 17:36:54,578 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 17:36:54,587 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 17:36:54,588 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 17:36:54,711 - core.database - INFO - Database connection initialized successfully
+2026-12-17 17:37:45,928 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 17:38:51,880 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 17:39:53,744 - main - INFO - === Logging system initialized ===
+2026-12-17 17:39:53,745 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 17:39:53,745 - main - INFO - Log level: DEBUG
+2026-12-17 17:39:53,745 - main - INFO - Log date: 20261217
+2026-12-17 17:39:53,860 - main - INFO - Included router: routers.aihub.router
+2026-12-17 17:39:54,920 - main - INFO - Included router: routers.auth.router
+2026-12-17 17:39:54,932 - main - INFO - Included router: routers.generator.router
+2026-12-17 17:39:54,936 - main - INFO - Included router: routers.health.router
+2026-12-17 17:39:54,981 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 17:39:55,004 - main - INFO - Included router: routers.projects.router
+2026-12-17 17:39:55,014 - main - INFO - Included router: routers.settings.router
+2026-12-17 17:39:55,038 - main - INFO - Included router: routers.storage.router
+2026-12-17 17:39:55,057 - main - INFO - Included router: routers.user.router
+2026-12-17 17:39:55,061 - main - INFO - === Application startup initiated ===
+2026-12-17 17:39:55,061 - main - INFO - === Application startup completed successfully ===
+2026-12-17 17:40:11,068 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 17:40:11,069 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 17:40:11,199 - core.database - INFO - Database connection initialized successfully
+2026-12-17 17:40:11,207 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 17:40:11,284 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 18:00:37,369 - main - INFO - === Logging system initialized ===
+2026-12-17 18:00:37,370 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 18:00:37,370 - main - INFO - Log level: DEBUG
+2026-12-17 18:00:37,370 - main - INFO - Log date: 20261217
+2026-12-17 18:00:37,630 - main - INFO - Included router: routers.aihub.router
+2026-12-17 18:00:38,438 - main - INFO - Included router: routers.auth.router
+2026-12-17 18:00:38,537 - main - INFO - Included router: routers.generator.router
+2026-12-17 18:00:38,561 - main - INFO - Included router: routers.health.router
+2026-12-17 18:00:38,654 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 18:00:38,747 - main - INFO - Included router: routers.projects.router
+2026-12-17 18:00:38,783 - main - INFO - Included router: routers.settings.router
+2026-12-17 18:00:38,879 - main - INFO - Included router: routers.storage.router
+2026-12-17 18:00:38,943 - main - INFO - Included router: routers.user.router
+2026-12-17 18:00:38,946 - main - INFO - === Application startup initiated ===
+2026-12-17 18:00:38,946 - main - INFO - === Application startup completed successfully ===
+2026-12-17 18:00:43,812 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 18:00:43,813 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 18:00:43,937 - core.database - INFO - Database connection initialized successfully
+2026-12-17 18:00:43,966 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-17 18:00:56,171 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 18:00:56,256 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 18:01:26,104 - main - INFO - === Logging system initialized ===
+2026-12-17 18:01:26,104 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 18:01:26,105 - main - INFO - Log level: DEBUG
+2026-12-17 18:01:26,105 - main - INFO - Log date: 20261217
+2026-12-17 18:01:26,248 - main - INFO - Included router: routers.aihub.router
+2026-12-17 18:01:27,099 - main - INFO - Included router: routers.auth.router
+2026-12-17 18:01:27,112 - main - INFO - Included router: routers.generator.router
+2026-12-17 18:01:27,114 - main - INFO - Included router: routers.health.router
+2026-12-17 18:01:27,174 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 18:01:27,204 - main - INFO - Included router: routers.projects.router
+2026-12-17 18:01:27,216 - main - INFO - Included router: routers.settings.router
+2026-12-17 18:01:27,236 - main - INFO - Included router: routers.storage.router
+2026-12-17 18:01:27,250 - main - INFO - Included router: routers.user.router
+2026-12-17 18:01:27,253 - main - INFO - === Application startup initiated ===
+2026-12-17 18:01:27,253 - main - INFO - === Application startup completed successfully ===
+2026-12-17 18:01:32,122 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 18:01:32,203 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 18:01:32,211 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 18:01:32,212 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 18:01:32,324 - core.database - INFO - Database connection initialized successfully
+2026-12-17 18:03:04,635 - main - INFO - === Logging system initialized ===
+2026-12-17 18:03:04,635 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 18:03:04,635 - main - INFO - Log level: DEBUG
+2026-12-17 18:03:04,636 - main - INFO - Log date: 20261217
+2026-12-17 18:03:04,764 - main - INFO - Included router: routers.aihub.router
+2026-12-17 18:03:05,773 - main - INFO - Included router: routers.auth.router
+2026-12-17 18:03:05,784 - main - INFO - Included router: routers.generator.router
+2026-12-17 18:03:05,788 - main - INFO - Included router: routers.health.router
+2026-12-17 18:03:05,818 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 18:03:05,841 - main - INFO - Included router: routers.projects.router
+2026-12-17 18:03:05,866 - main - INFO - Included router: routers.settings.router
+2026-12-17 18:03:05,888 - main - INFO - Included router: routers.storage.router
+2026-12-17 18:03:05,900 - main - INFO - Included router: routers.user.router
+2026-12-17 18:03:05,905 - main - INFO - === Application startup initiated ===
+2026-12-17 18:03:05,905 - main - INFO - === Application startup completed successfully ===
+2026-12-17 18:03:11,853 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-17 18:03:11,940 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-17 18:03:11,949 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-17 18:03:11,950 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-17 18:03:12,069 - core.database - INFO - Database connection initialized successfully
+2026-12-17 19:57:17,014 - main - INFO - === Logging system initialized ===
+2026-12-17 19:57:17,015 - main - INFO - Log file: logs/app_20261217.log
+2026-12-17 19:57:17,015 - main - INFO - Log level: DEBUG
+2026-12-17 19:57:17,015 - main - INFO - Log date: 20261217
+2026-12-17 19:57:17,286 - main - INFO - Included router: routers.aihub.router
+2026-12-17 19:57:18,361 - main - INFO - Included router: routers.auth.router
+2026-12-17 19:57:18,453 - main - INFO - Included router: routers.generator.router
+2026-12-17 19:57:18,486 - main - INFO - Included router: routers.health.router
+2026-12-17 19:57:18,583 - main - INFO - Included router: routers.project_messages.router
+2026-12-17 19:57:18,658 - main - INFO - Included router: routers.projects.router
+2026-12-17 19:57:18,691 - main - INFO - Included router: routers.settings.router
+2026-12-17 19:57:18,845 - main - INFO - Included router: routers.storage.router
+2026-12-17 19:57:18,924 - main - INFO - Included router: routers.user.router
+2026-12-17 19:57:18,927 - main - INFO - === Application startup initiated ===
+2026-12-17 19:57:18,928 - main - INFO - === Application startup completed successfully ===

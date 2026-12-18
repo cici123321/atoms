@@ -1,0 +1,43 @@
+{
+  "title": "projects",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "prompt": {
+      "type": "string",
+      "format": "text"
+    },
+    "plan": {
+      "type": "string",
+      "format": "text"
+    },
+    "code": {
+      "type": "string",
+      "format": "text"
+    },
+    "status": {
+      "type": "string"
+    },
+    "visitor_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "prompt",
+    "status",
+    "visitor_id"
+  ],
+  "create_only": false
+}
