@@ -175,6 +175,8 @@ class AIHubService:
         Yields:
             str: Generated text content chunk (plain text, not JSON).
         """
+        self.stream_finish_reason = None
+        stream = None
         try:
             client = self._require_ai_client()
             messages = [self._convert_message(msg) for msg in request.messages]
@@ -191,14 +193,23 @@ class AIHubService:
             )
 
             async for chunk in stream:
-                if chunk.choices and chunk.choices[0].delta.content:
-                    yield chunk.choices[0].delta.content
-                if chunk.choices and chunk.choices[0].finish_reason == 'length':
-                    self.stream_finish_reason = 'length'
+                if not chunk.choices:
+                    continue
+                choice = chunk.choices[0]
+                if choice.finish_reason:
+                    self.stream_finish_reason = choice.finish_reason
+                if choice.delta.content:
+                    yield choice.delta.content
 
         except Exception as e:
             logger.error(f"gentxt_stream error: {e}")
             raise
+        finally:
+            if stream is not None:
+                try:
+                    await stream.close()
+                except Exception:
+                    logger.warning('关闭上游文本流失败', exc_info=True)
 
     @staticmethod
     def _extract_image_ref(item: object) -> str:

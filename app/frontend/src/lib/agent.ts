@@ -1,4 +1,13 @@
 import { client } from '@/lib/api';
+import { dataGuide, frontendOnly, isSplit } from './dataProject';
+import type { SourceFile } from './sourceFiles';
+
+function requireData(files: SourceFile[], prompt: string, existing: boolean) {
+  if ((existing || /持久化|后台接口|后端接口|数据库|云端存储|persisten|database/i.test(prompt)) && !isSplit(files)) {
+    throw new ManifestSyntaxError('未接入后台数据接口，请重试。');
+  }
+  return files;
+}
 import { createMessage, updateMessage, updateProject } from '@/lib/projects';
 import type { Project, ProjectMessage, ProjectStatus } from '@/lib/types';
 
@@ -13,13 +22,12 @@ const IRIS_PROMPT = `你是 Iris，AtomsDemo 平台的规划师。用户会用�
 ## 功能列表
 - 3 到 5 条，每条一句话，写清核心交互与状态。
 ## 技术要点
-- 3 到 4 条，说明数据结构、关键交互实现与界面要点。
+- 3 到 4 条，说明 React 组件拆分、状态归属、关键交互与样式。
 - 不要提问，不要寒暄，不要输出代码。`;
 
-const ALEX_PROMPT = `你是 Alex，依据 Iris 的计划生成可以直接本地打开的中文浅色响应式网页工程，交互必须有效。
-只输出合法 JSON，正确转义换行和双引号，不要围栏或解释，默认只生成三个文件：
-{"files":[{"path":"index.html","content":"..."},{"path":"styles.css","content":"..."},{"path":"app.js","content":"..."}]}
-最多 4 个文件，每个建议不超过 200 行，保持简洁，优先保证输出完整。index.html 是完整 HTML，在 head 放 <link rel="stylesheet" href="styles.css">，body 末尾放 <script src="app.js"></script>。全部样式、逻辑分别放入样式表和普通脚本。禁止 CDN、外部资源、模块、网络请求和 localStorage，状态仅用 JS 变量保存。`;
+const ALEX_PROMPT = `你是 Alex，根据 Iris 的计划构建可运行的中文响应式 React 18 + Vite 应用。只输出合法 JSON，正确转义，禁止围栏、解释或占位符：
+{"files":[{"path":"src/App.jsx","content":"..."},{"path":"src/components/MainView.jsx","content":"..."},{"path":"src/styles.css","content":"..."}]}
+平台自动提供 package.json、index.html 和 src/main.jsx（挂载默认导出的 App 并引入 src/styles.css），不要输出这三个文件。App.jsx 必须实际导入使用至少一个 src/components/ 下独立的 JSX 业务组件，按功能拆分，可添加 src 下的 .js 工具模块。每个 JSX 文件都 import React from 'react'，只使用 React、Hooks、静态相对路径 import/export，显式扩展名。样式集中在 src/styles.css。禁止其他依赖、CDN、外部资源、动态导入、网络请求和 localStorage。状态用 React 管理，交互完整，文件建议不超过 200 行。`;
 
 export type RunEvent =
   | { type: 'message'; message: ProjectMessage }
@@ -57,12 +65,12 @@ async function streamManifest(
   prompt: string,
   plan: string,
   onText: (text: string) => void,
-): Promise<string> {
+): Promise<{ text: string; cut: boolean }> {
   let buffer = '';
   let cut = false;
   const result = await client.ai.gentxt({
     messages: [
-      { role: 'system', content: ALEX_PROMPT },
+      { role: 'system', content: ALEX_PROMPT + '\n' + dataGuide },
       { role: 'user', content: `用户想法：${prompt}\n\nIris 的构建计划：\n${plan}` },
     ],
     model: ALEX_MODEL,
@@ -74,7 +82,7 @@ async function streamManifest(
       onText(buffer);
     },
   });
-  return cut || truncated(result) ? '' : result?.content || buffer;
+  return { text: result?.content || buffer, cut: cut || truncated(result) };
 }
 
 async function requestBuild(
@@ -82,11 +90,12 @@ async function requestBuild(
   plan: string,
   currentCode: string | null,
   patch = false,
+  partialOutput?: string,
 ): Promise<string> {
   const response = (await client.apiCall.invoke({
     url: '/api/v1/generator/build',
     method: 'POST',
-    data: { prompt, plan, current_code: currentCode, patch },
+    data: { prompt, plan, current_code: currentCode, patch, partial_output: partialOutput },
     options: { timeout: 600_000 },
   })) as { code?: string; detail?: string; data?: { code?: string; detail?: string } };
   const detail = response?.data?.detail ?? response?.detail;
@@ -131,7 +140,10 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
   });
   emit({ type: 'message', message: irisMessage });
 
-  const files = readProject(currentCode).files;
+  const stored = readProject(currentCode).files;
+  const persistent = isSplit(stored);
+  const files = persistent ? frontendOnly(stored) : stored;
+  const contextCode = persistent ? JSON.stringify({ files: files.filter(file => file.path !== 'src/records.js') }) : currentCode;
   const planner = currentCode
     ? `你是 Iris，规划本次增量修改。用不超过180字的中文纯文本，先在「## 需修改的文件」下列出本次实际需要修改的文件名及原因，再在「## 修改计划」下说明最小改动，保留无关功能。只能从这些文件选择：${files.map(file => file.path).join('、')}。不要输出代码。`
     : IRIS_PROMPT;
@@ -140,7 +152,7 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
     let buffer = '';
     const result = await client.ai.gentxt({
       messages: [
-        { role: 'system', content: planner },
+        { role: 'system', content: planner + '\n若涉及持久化或待办，规划 Python 接口的数据字段和增删改查，首次加载从后台读取，保留集合名称。' },
         { role: 'user', content: `用户想法：${prompt}` },
       ],
       model: IRIS_MODEL,
@@ -176,8 +188,9 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
   try {
     // 流式请求正常结束也可能只返回半份清单。仅对此类解析失败补救一次。
     let code = '';
+    let partialOutput: string | undefined;
     if (!currentCode) {
-      let streamed: string | undefined;
+      let streamed: Awaited<ReturnType<typeof streamManifest>> | undefined;
       try {
         streamed = await streamManifest(prompt, plan, content => {
           emit({ type: 'message-patch', id: alexMessage.id, patch: { content, status: 'generating' } });
@@ -185,11 +198,16 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
       } catch (error) {
         if (balanceIssue(errorText(error))) throw error;
       }
-      if (streamed) {
+      if (streamed?.cut) {
+        partialOutput = streamed.text;
+      } else if (streamed?.text) {
         try {
-          code = JSON.stringify({ files: parseManifest(streamed) });
+          const generated = requireData(parseManifest(streamed.text, true), prompt, false);
+          if (!generated.some(file => file.path.endsWith('src/App.jsx'))) throw new ManifestSyntaxError('未收到 React 工程');
+          code = JSON.stringify({ files: generated });
         } catch (error) {
           if (!(error instanceof ManifestSyntaxError)) throw error;
+          if (!/\}\s*(?:```)?\s*$/.test(streamed.text)) partialOutput = streamed.text;
         }
       }
     }
@@ -198,7 +216,7 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
     if (currentCode) {
       progress('正在生成增量补丁…');
       // 网络、余额或重试耗尽的错误直接显示，不额外发起全量请求。
-      const raw = await requestBuild(prompt, plan, JSON.stringify({ files }), true);
+      const raw = await requestBuild(prompt, plan, persistent ? contextCode : JSON.stringify({ files }), true);
       try {
         const patch = JSON.parse(raw);
         if (Object.keys(patch).length !== 1) throw new Error('补丁格式不正确');
@@ -207,7 +225,7 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
           if (!/^\s*</.test(currentCode) || !/^\s*</.test(updated[0].content)) throw new Error('单页格式无效');
           code = updated[0].content;
         } else {
-          code = JSON.stringify({ files: parseManifest(JSON.stringify({ files: updated })) });
+          code = JSON.stringify({ files: requireData(parseManifest(JSON.stringify({ files: updated })), prompt, persistent) });
         }
         activity = JSON.stringify(patch, null, 2);
       } catch {
@@ -215,11 +233,11 @@ export async function runAgentFlow({ project, prompt, currentCode, emit, recordU
         activity = '补丁未通过校验，已从原版本全量重新生成。';
       }
     } else if (!code) {
-      progress('未收到完整工程，正在使用更长的输出重新生成…');
+      progress(partialOutput ? '输出被截断，正在检查已完成的文件并补齐工程…' : '未收到完整工程，正在使用更长的输出重新生成…');
     }
     if (!code) {
-      const raw = await requestBuild(prompt, plan, currentCode);
-      code = JSON.stringify({ files: parseManifest(raw) });
+      const raw = await requestBuild(prompt, plan, contextCode, false, partialOutput);
+      code = JSON.stringify({ files: requireData(parseManifest(raw, true), prompt, persistent) });
     }
 
     const status: ProjectStatus = 'completed';

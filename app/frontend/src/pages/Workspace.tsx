@@ -381,7 +381,7 @@ export default function Workspace() {
           }`}
           style={{ flexBasis: sidebarCollapsed ? '52%' : '54%' }}
         >
-          <PreviewPanel code={previewCode} isGenerating={Boolean(isGenerating)} />
+          <PreviewPanel key={projectId} projectId={projectId} code={project?.id === projectId ? previewCode : null} isGenerating={Boolean(isGenerating)} />
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@ AtomsDemo 是一个迷你 AI 智能体平台：访客输入一句话，两个智
 - 前端：React 18 + Vite + TypeScript + Tailwind + shadcn/ui + react-router-dom
 - 后端：FastAPI（路由自动发现 `routers/`）+ SQLAlchemy AsyncSession + FuncSea MCP 生成的实体 CRUD
 - AI：Atoms Cloud 内置 AIHubService（无需外部 Key）
-- 数据：PostgreSQL（`projects`、`project_messages`）
+- 数据：PostgreSQL（`projects`、`project_messages`、`app_records`）。沙箱使用 MessageChannel 发送 CRUD，宿主校验来源并附加项目及访客，经 SDK 访问 `/api/v1/app-records/run`。FastAPI 校验项目归属并按集合分区；导出使用独立 FastAPI + SQLite。
 - 前端 SDK：`@metagptx/web-sdk`（`client.entities.*`、`client.ai.gentxt`、`client.apiCall.invoke`）
 
 ## Module Design
@@ -24,8 +24,8 @@ AtomsDemo 是一个迷你 AI 智能体平台：访客输入一句话，两个智
 | 首页工作台 | 输入卡、示例 prompt、项目/发现/模板三 Tab、空状态 | `src/pages/Index.tsx` |
 | 项目工作区 | 三栏布局、对话流、消息队列、预览与代码面板 | `src/pages/Workspace.tsx` |
 | 导航侧栏 | 收起/悬停展开、项目历史、切换到对应项目、状态持久化 | `src/components/atomsdemo/ProjectSidebar.tsx` |
-| 智能体编排 | Iris 流式计划 + Alex 单文件 HTML，逐步持久化与失败重试 | `src/lib/agent.ts` |
-| 预览面板 | 预览/代码 Tab、设备工具栏、sandbox iframe、复制 | `src/components/atomsdemo/PreviewPanel.tsx` |
+| 智能体编排 | Iris 规划组件 + Alex 生成 React 源文件，固定 Vite 入口与依赖，旧工程兼容 | `src/lib/agent.ts`、`src/lib/reactProject.ts` |
+| 预览面板 | React 与旧网页均通过 srcDoc 内联预览，不启动开发服务器 | `src/components/atomsdemo/PreviewPanel.tsx`、`src/lib/sourceFiles.ts` |
 | 高亮器 | 零依赖 HTML 语法高亮（标签/属性/字符串/注释/关键字） | `src/lib/highlight.ts` |
 | 数据访问 | visitor 过滤的项目与消息 CRUD | `src/lib/projects.ts` |
 | 匿名身份 | localStorage 访客 ID | `src/lib/visitor.ts` |

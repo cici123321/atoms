@@ -1,0 +1,39 @@
+{
+  "title": "app_records",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "project_id": {
+      "type": "integer"
+    },
+    "visitor_id": {
+      "type": "string"
+    },
+    "collection": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "string",
+      "format": "text"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "project_id",
+    "visitor_id",
+    "collection",
+    "payload"
+  ],
+  "create_only": false
+}

@@ -89,7 +89,7 @@ function highlightMarkup(source: string): string {
 }
 
 export function highlightSource(path: string, content: string): string {
-  if (path.endsWith('.js')) return highlightScript(content);
+  if (/\.(jsx?|json)$/.test(path)) return highlightScript(content);
   if (path.endsWith('.css')) return highlightCss(content);
   return highlightHtml(content);
 }

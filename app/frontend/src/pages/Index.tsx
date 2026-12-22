@@ -9,8 +9,7 @@ import { DISCOVER_ITEMS, TEMPLATE_ITEMS, type FeedItem } from '@/lib/feed';
 import type { Project } from '@/lib/types';
 
 const EXAMPLES = [
-  { label: '番茄钟', prompt: '做一个番茄钟，25 分钟专注、5 分钟休息，支持开始暂停重置。' },
-  { label: '待办清单', prompt: '做一个待办清单，支持添加、勾选完成和删除任务。' },
+  { label: '待办清单', prompt: '做一个接入真实后台接口的待办清单，支持查询、新增、编辑、勾选完成和删除任务' },
   { label: '天气卡片', prompt: '做一个天气卡片，展示当前城市温度和未来三天预报。' },
   { label: '记账小工具', prompt: '做一个记账小工具，记录每笔支出并汇总本月总额。' },
 ];
@@ -101,7 +100,7 @@ export default function HomePage() {
         <section className="pt-[clamp(44px,7vh,88px)] text-center">
           <span className="eyebrow">Iris 规划 · Alex 构建</span>
           <h1
-            className="font-display mx-auto mt-3 max-w-[760px] text-[clamp(30px,4vw,50px)] font-semibold leading-[1.15]"
+            className="font-display mx-auto mt-3 max-w-[760px] text-[clamp(30px,3.5vw,50px)] font-semibold leading-[1.15]"
             style={{ color: 'var(--ink)' }}
           >
             说一句话，得到一个能跑的网页应用

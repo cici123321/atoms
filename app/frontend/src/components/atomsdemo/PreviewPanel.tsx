@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Code2, Copy, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
-import { Download, FileCode2 } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { FileTree } from './FileTree';
 import { highlightSource } from '@/lib/highlight';
 import { readProject, downloadSources } from '@/lib/sourceFiles';
 
+import { useRecordBridge } from '@/lib/recordBridge';
+
 interface PreviewPanelProps {
+  projectId: number;
   code: string | null;
   isGenerating: boolean;
 }
@@ -113,7 +117,9 @@ function PixelRuler({ width }: { width: number }) {
   );
 }
 
-export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
+export function PreviewPanel({ projectId, code, isGenerating }: PreviewPanelProps) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  useRecordBridge(frame, projectId);
   const [tab, setTab] = useState<Tab>('preview');
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -214,8 +220,18 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
   }, [isResponsive, prefs.landscape, prefs.responsiveWidth, preset.height, preset.width, viewport.height, viewport.width]);
 
   const { files, html } = useMemo(() => readProject(code), [code]);
-  const [path, setPath] = useState('index.html');
-  const current = files.find(file => file.path === path) ?? files[0];
+  const isReactProject = files.some(file => file.path.endsWith('src/App.jsx'));
+  const [path, setPath] = useState('src/App.jsx');
+  const [collapsed, setCollapsed] = useState(() => new Set<string>());
+  function toggleFolder(folder: string) {
+    setCollapsed(previous => {
+      const next = new Set(previous);
+      if (next.has(folder)) next.delete(folder);
+      else next.add(folder);
+      return next;
+    });
+  }
+  const current = files.find(file => file.path === path) ?? files.find(file => file.path === 'frontend/src/App.jsx') ?? files[0];
   const handleCopy = async () => {
     if (!current) return;
     try {
@@ -304,9 +320,9 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
 
         {tab === 'code' && (
           <button type="button" disabled={!files.length} onClick={() => downloadSources(files)}
-            title="请允许多个文件下载，并将文件保存到同一目录"
+            title={isReactProject ? '下载包含组件目录和依赖清单的 React 工程 ZIP' : '请允许多个文件下载，并将文件保存到同一目录'}
             className="ml-auto inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[var(--teal)] px-3 py-1.5 text-xs text-white disabled:opacity-50">
-            <Download size={14} />下载源码
+            <Download size={14} />{isReactProject ? '下载 ZIP' : '下载源码'}
           </button>
         )}
         {tab === 'code' ? (
@@ -467,6 +483,7 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
                     }}
                   >
                     <iframe
+                      ref={frame}
                       title="应用预览"
                       srcDoc={html}
                       sandbox="allow-scripts allow-forms allow-modals"
@@ -530,18 +547,8 @@ export function PreviewPanel({ code, isGenerating }: PreviewPanelProps) {
         {tab === 'code' ? (
           <div className="absolute inset-0 flex min-h-0" style={{ backgroundColor: 'var(--surface-sunken)' }}>
             {files.length > 1 && (
-              <nav aria-label="工程文件" className="w-[35%] max-w-[164px] shrink-0 overflow-auto border-r bg-white p-2">
-                <h3 className="px-2 py-3 text-xs font-medium text-[var(--ink-soft)]">项目文件</h3>
-                {files.map(file => (
-                  <button key={file.path} type="button" title={file.path}
-                    aria-pressed={current === file}
-                    onClick={() => { setPath(file.path); setCopied(false); }}
-                    className={`font-mono-ui flex w-full items-center gap-1.5 rounded-lg px-2 py-2.5 text-left text-xs ${current === file ? 'bg-[var(--teal-soft)] text-[var(--teal-ink)]' : 'hover:bg-[var(--surface-sunken)]'}`}>
-                    <FileCode2 size={14} className="hidden shrink-0 sm:block" />
-                    <span className="truncate">{file.path}</span>
-                  </button>
-                ))}
-              </nav>
+              <FileTree files={files} selected={current.path} collapsed={collapsed}
+                onToggle={toggleFolder} onSelect={next => { setPath(next); setCopied(false); }} />
             )}
             {code ? (
               <div key={current?.path} className="scroll-thin min-h-0 min-w-0 flex-1 overflow-auto">
